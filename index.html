@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrés Fermandois · Product Leader · MIT Sloan MBA</title>
+<meta name="description" content="Andrés Fermandois: product leader, MIT Sloan MBA candidate and co-founder of GEZEL AI.">
+<style>
+  :root{
+    --black:#000; --ink:#0b0b0b; --panel:#111; --white:#fff; --gray:#f2f3f5; --muted:#8d9096;
+    --green:#1f5a3a; --gezel-dark:#142F28; --gezel-jade:#72F1C5; --gezel-soft:#D9FAEF;
+    --pad:clamp(18px,4vw,56px); --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter","Helvetica Neue","Segoe UI",system-ui,sans-serif;background:var(--white);color:#000;line-height:1.45;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .ph{background-image:var(--img,none);background-size:cover;background-position:center}
+
+  /* announcement + nav */
+  .bar{background:linear-gradient(90deg,#173f2a,#2c7a4b);color:#fff;text-align:center;font-size:12px;padding:8px 12px}
+  .bar a{text-decoration:underline;margin-left:8px}
+  nav{position:sticky;top:0;z-index:20;background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);height:60px}
+  nav .logo{font-size:20px;font-weight:300;letter-spacing:.18em;text-transform:uppercase}
+  nav ul{display:flex;gap:34px;list-style:none;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  nav ul a{opacity:.92} nav ul a:hover{opacity:.6}
+  .pill{display:inline-block;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:14px 30px;border:1.5px solid transparent;transition:.2s}
+  .pill.white{background:#fff;color:#000}
+  .pill.black{background:#000;color:#fff}
+  .pill.green{background:var(--green);color:#fff}
+  .pill.line{border-color:#fff;color:#fff}
+  .pill.line.dk{border-color:#000;color:#000}
+  .pill:hover{transform:translateY(-1px);opacity:.88}
+  nav .pill{padding:11px 22px}
+
+  /* hero */
+  .hero{position:relative;min-height:calc(100vh - 96px);min-height:calc(100svh - 96px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;color:#fff;padding:var(--pad) var(--pad) 64px;
+    background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.05) 65%),linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 30%,rgba(0,0,0,.55)),url(photos/paine.jpg) center 40%/cover no-repeat}
+  .hero h1{font-size:clamp(2.3rem,6vw,4.8rem);font-weight:400;letter-spacing:-.02em;line-height:1.04;max-width:12ch;text-shadow:0 2px 30px rgba(0,0,0,.3)}
+  .hero p{max-width:44ch;margin:18px 0 18px;font-size:clamp(.95rem,1.4vw,1.1rem);opacity:.96}
+  .chip{display:inline-flex;gap:8px;align-items:center;background:rgba(20,20,20,.65);backdrop-filter:blur(6px);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:600;margin-bottom:28px}
+  .hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+
+  section{padding:96px var(--pad)}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  h2{font-size:clamp(1.9rem,4.4vw,3.4rem);font-weight:400;letter-spacing:-.02em;line-height:1.08}
+  .center{text-align:center}
+  .narrow{max-width:900px;margin:0 auto}
+
+  /* stats */
+  .stats{background:#000;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:72px var(--pad)}
+  .stat{padding:0 24px;border-left:1px solid #2a2a2a}
+  .stat:first-child{border-left:0}
+  .stat b{display:block;font-size:clamp(2.4rem,5vw,4.2rem);font-weight:300;letter-spacing:-.03em;line-height:1}
+  .stat span{display:block;margin-top:12px;font-size:13px;color:#a8abb0;max-width:24ch}
+
+  /* about */
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,90px);align-items:center;max-width:1180px;margin:0 auto}
+  .about .pic{border-radius:var(--r);aspect-ratio:.82;background:#fff url(photos/portrait.jpg) center bottom/auto 78% no-repeat;border:1px solid #e6e6e6}
+  .about p{font-size:clamp(1rem,1.5vw,1.2rem);color:#333;margin-top:22px;max-width:56ch}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:34px 0 36px;max-width:520px}
+  .facts div{border-top:1px solid #ddd;padding-top:10px;font-size:14px}
+  .facts small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+
+  /* photo card rails */
+  .head{max-width:1240px;margin:0 auto 34px;display:flex;justify-content:space-between;align-items:end;gap:24px}
+  .head p{max-width:40ch;color:#555;font-size:15px}
+  .railwrap{position:relative;max-width:1240px;margin:0 auto}
+  .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+  .rail::-webkit-scrollbar{display:none}
+  .card{flex:0 0 clamp(260px,29%,380px);aspect-ratio:.78;border-radius:var(--r);position:relative;overflow:hidden;color:#fff;scroll-snap-align:start;background:#1b1b1b}
+  .card::before{content:"";position:absolute;inset:0;background:var(--img);background-size:cover;background-position:var(--pos,center)}
+  .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 45%,rgba(0,0,0,.25))}
+  .card h3{position:absolute;z-index:2;left:22px;right:60px;top:20px;font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:600;line-height:1.2}
+  .card h3 small{display:block;font-size:12px;font-weight:500;opacity:.75;margin-top:6px}
+  .plus{position:absolute;z-index:3;right:16px;bottom:16px;width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#000;font-size:18px;line-height:1;cursor:pointer}
+  .detail{position:absolute;z-index:2;left:22px;right:22px;bottom:60px;font-size:13px;line-height:1.4;max-height:0;overflow:hidden;opacity:0;transition:.3s}
+  .detail li{margin-bottom:6px;list-style:none;padding-left:12px;position:relative}
+  .detail li::before{content:"–";position:absolute;left:0}
+  .card.open .detail{max-height:320px;opacity:1}
+  .card.open::after{background:rgba(0,0,0,.65)}
+  .card.open .plus{transform:rotate(45deg)}
+  .card.flat::before{background:var(--flat,#1b1b1b)}
+  .card.flat::after{background:none}
+  .card.gezel{color:var(--gezel-jade)}
+  .card.gezel .plus{background:var(--gezel-jade);color:var(--gezel-dark)}
+  .card.gezel.open::after{background:rgba(20,47,40,.6)}
+  .nextbtn{position:absolute;right:-14px;top:42%;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25);cursor:pointer;font-size:18px}
+  .dots{display:flex;justify-content:center;gap:7px;margin-top:22px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:#c7c9cd}
+  .dots i:first-child{background:#000}
+
+  /* black panel with plan-style cards */
+  .dark{background:#000;color:#fff;border-radius:28px;margin:0 12px;padding:96px var(--pad)}
+  .dark h2{max-width:20ch;margin:0 auto;text-align:center}
+  .dark .sub{text-align:center;color:#a8abb0;margin:18px auto 48px;max-width:56ch;font-size:15px}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1180px;margin:0 auto}
+  .plan{background:#fff;color:#000;border-radius:var(--r);padding:30px 28px 32px}
+  .plan .tagp{display:inline-block;background:var(--gray);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px;margin-bottom:16px}
+  .plan h3{font-size:2.2rem;font-weight:300;letter-spacing:-.02em;line-height:1}
+  .plan .when{color:var(--muted);font-size:13px;margin:6px 0 22px}
+  .plan ul{list-style:none;font-size:14px}
+  .plan li{padding:8px 0 8px 24px;border-top:1px solid #eee;position:relative}
+  .plan li::before{content:"✓";position:absolute;left:0;font-weight:800}
+  .plan.gz{background:var(--gezel-dark);color:var(--gezel-jade)}
+  .plan.gz .tagp{background:var(--gezel-jade);color:var(--gezel-dark)}
+  .plan.gz .when{color:#8fd9bd}
+  .plan.gz li{border-color:#264a40}
+
+  /* skills */
+  .tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px;margin:34px auto 0}
+  .tag{border:1.5px solid #000;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:600}
+  .tag.f{background:var(--gray);border-color:var(--gray)}
+
+  /* beyond work */
+  .beyond .card{aspect-ratio:.9}
+
+  /* contact */
+  .contact{background:#000;color:#fff;text-align:center;padding:110px var(--pad) 90px;margin-top:12px;border-radius:28px 28px 0 0}
+  .contact h2{max-width:14ch;margin:0 auto 20px}
+  .contact p{color:#a8abb0;max-width:46ch;margin:0 auto 34px}
+  .contact .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  footer{background:#000;color:#6d7077;text-align:center;font-size:12px;padding:40px var(--pad) 48px;border-top:1px solid #1d1d1d}
+  footer .w{font-size:20px;font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:12px}
+
+  @media(max-width:900px){
+    nav ul{display:none}
+    nav .logo{font-size:15px;letter-spacing:.1em;white-space:nowrap}
+    .stats{grid-template-columns:1fr 1fr;row-gap:40px}
+    .stat:nth-child(3){border-left:0}
+    .about,.plans{grid-template-columns:1fr}
+    .about .pic{aspect-ratio:1.25}
+    .head{flex-direction:column;align-items:start}
+    .card{flex-basis:78%}
+    .nextbtn{display:none}
+    section{padding:64px var(--pad)}
+    .dark{padding:64px var(--pad)}
+  }
+  @media print{.bar,nav,.nextbtn,.plus{display:none}}
+</style>
+</head>
+<body>
+
+<div class="bar">Open to new opportunities · MIT Sloan MBA '28 <a href="#contact">Get in touch</a></div>
+
+<nav>
+  <a class="logo" href="#top">Andrés Fermandois</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#beyond">Beyond work</a></li>
+  </ul>
+  <a class="pill green" href="#contact">Contact</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <h1>Product leader. Builder. Team captain.</h1>
+  <p>I owned a $95M P&amp;L at Falabella, and now I'm studying at MIT Sloan and building GEZEL AI.</p>
+  <span class="chip">🎓 MIT Sloan MBA candidate · Co-founder, GEZEL AI</span>
+  <div class="btns">
+    <a class="pill white" href="cv.pdf" download>Download CV</a>
+    <a class="pill line" href="https://www.linkedin.com/in/andr%C3%A9s-fermandois-vald%C3%A9s-b465401a8/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</header>
+<div class="stats" id="results-top">
+  <div class="stat"><b>$95M</b><span>annual sales budget and P&amp;L owned at Falabella</span></div>
+  <div class="stat"><b>+29%</b><span>year-over-year revenue growth in 2025</span></div>
+  <div class="stat"><b>+120%</b><span>growth from a full women's sports category relaunch</span></div>
+  <div class="stat"><b>15</b><span>early-adopter companies signed at GEZEL AI</span></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="pic ph" role="img" aria-label="Andrés Fermandois"></div>
+    <div>
+      <div class="eyebrow">About me</div>
+      <h2>Take ideas from concept to launch.</h2>
+      <p>I spent four years at Falabella, where I went from running e-commerce categories to owning a $95M sales budget and P&amp;L for the Sports department. I'm now an MBA candidate at MIT Sloan and co-founder of GEZEL AI, where I validated the problem with 50+ customer interviews and built the platform myself using Claude Code.</p>
+      <div class="facts">
+        <div><small>Location</small>Cambridge, MA</div>
+        <div><small>Focus</small>Product &amp; commercial strategy</div>
+        <div><small>Languages</small>Spanish, English</div>
+        <div><small>Education</small>MIT Sloan MBA · PUC Chile</div>
+        <div><small>Looking for</small>[Internship / full-time role]</div>
+        <div><small>Availability</small>[Start date]</div>
+      </div>
+      <a class="pill black" href="cv.pdf" download>Download CV</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:var(--gray)">
+  <div class="head">
+    <div><div class="eyebrow">Experience</div><h2>Where I've worked.</h2></div>
+    <p>Tap the plus on a card to see what I delivered.</p>
+  </div>
+  <div class="railwrap">
+    <div class="rail" id="rail">
+      <article class="card gezel flat" style="--flat:#142F28">
+        <h3>Co-Founder, GEZEL AI<small>2026 – Present · Santiago, Chile</small></h3>
+        <ul class="detail"><li>Signed 15 early-adopter companies after 50+ customer interviews</li><li>Built and launched the platform with Claude Code, Supabase and GitHub</li><li>Planning expansion to three Latin American markets by 2027</li></ul>
+        <button class="plus" aria-label="Show details">+</button>
+      </article>
+      <article class="card flat" style="--flat:#1d3a2b">
+        <h3>Senior Product Manager, Falabella<small>2024 – 2026 · Santiago, Chile</small></h3>
+        <ul class="detail"><li>Owned a $95M sales budget and P&amp;L; revenue +29% in 2025</li><li>Relaunched women's sports: +120% YoY</li><li>Brought an F1 car in-store: $1.5M in sales</li><li>Cut production lead times by 8 weeks</li></ul>
+        <button class="plus" aria-label="Show details">+</button>
+      </article>
+      <article class="card flat" style="--flat:#26323d">
+        <h3>Product Manager, Ecommerce, Falabella<small>2022 – 2024 · Santiago, Chile</small></h3>
+        <ul class="detail"><li>Sales +30% YoY in 2022 and 2023 with 50 exclusive SKUs</li><li>Led partnerships with Nike, adidas and other global brands</li><li>Site visits +30% through SEO and paid search</li></ul>
+        <button class="plus" aria-label="Show details">+</button>
+      </article>
+      <article class="card" style="--img:url(photos/dome.jpg);--pos:center 15%">
+        <h3>MBA, MIT Sloan<small>2026 – 2028 · Cambridge, MA</small></h3>
+        <ul class="detail"><li>Entrepreneurship &amp; Innovation certificate (in progress)</li><li>AI Lab</li><li>Product Management Club, AI Builders Club</li><li>Captain, Soccer Club</li></ul>
+        <button class="plus" aria-label="Show details">+</button>
+      </article>
+      <article class="card" style="--img:url(photos/puc-grad.jpg);--pos:center 20%">
+        <h3>Business Engineering, PUC Chile<small>2015 – 2020 · Santiago, Chile</small></h3>
+        <ul class="detail"><li>Bachelor in Business Engineering, Pontificia Universidad Católica de Chile</li></ul>
+        <button class="plus" aria-label="Show details">+</button>
+      </article>
+    </div>
+    <button class="nextbtn" data-rail="rail" aria-label="Next">›</button>
+  </div>
+</section>
+
+<!-- RESULTS (plan-style cards) -->
+<section id="results" style="padding:12px 0">
+  <div class="dark">
+    <div class="eyebrow center" style="color:#8d9096">Results</div>
+    <h2>Numbers that show the impact.</h2>
+    <p class="sub">Three areas where I've delivered measurable results.</p>
+    <div class="plans">
+      <div class="plan">
+        <span class="tagp">Product &amp; pricing</span>
+        <h3>−8 weeks</h3><div class="when">Production lead time, +10% sales</div>
+        <ul>
+          <li>Led in-house apparel brands from design to store launch</li>
+          <li>Negotiated long-term agreements with suppliers in China</li>
+          <li>Owned pricing strategy for the Sports portfolio</li>
+          <li>50 exclusive SKUs with +10 initial margin points</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <span class="tagp">P&amp;L &amp; go-to-market</span>
+        <h3>$95M</h3><div class="when">Sales budget and P&amp;L owned</div>
+        <ul>
+          <li>+29% year-over-year revenue in 2025</li>
+          <li>+120% growth in women's sports relaunch</li>
+          <li>F1 car in-store: $1.5M in sales, won company innovation contest</li>
+          <li>Ecommerce: +30% sales YoY in 2022 and 2023</li>
+        </ul>
+      </div>
+      <div class="plan gz">
+        <span class="tagp">GEZEL AI</span>
+        <h3>15</h3><div class="when">Early-adopter companies signed</div>
+        <ul>
+          <li>Validated the problem with 50+ customer interviews</li>
+          <li>Built the platform with Claude Code, Supabase and GitHub</li>
+          <li>Brands benchmark their AI visibility vs. competitors</li>
+          <li>Expanding to three Latin American markets by 2027</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tags" style="margin-top:48px">
+      <span class="tag" style="border-color:#fff;color:#fff">Product management</span><span class="tag" style="border-color:#fff;color:#fff">P&amp;L ownership</span>
+      <span class="tag" style="border-color:#fff;color:#fff">Pricing strategy</span><span class="tag" style="border-color:#fff;color:#fff">Supplier negotiation</span>
+      <span class="tag" style="border-color:#fff;color:#fff">Go-to-market</span><span class="tag" style="border-color:#fff;color:#fff">SEO &amp; paid search</span>
+      <span class="tag" style="border-color:#fff;color:#fff">AI product building</span>
+    </div>
+  </div>
+</section>
+
+<!-- BEYOND WORK -->
+<section id="beyond" class="beyond">
+  <div class="head">
+    <div><div class="eyebrow">Beyond work</div><h2>What keeps me going.</h2></div>
+    <p>Soccer, running, travel, mountain biking and guitar.</p>
+  </div>
+  <div class="railwrap">
+    <div class="rail" id="rail2">
+      <article class="card" style="--img:url(photos/soccer-champions.jpg);--pos:center 30%"><h3>Soccer<small>Captain since 2021 · Liga San José champions 2025</small></h3></article>
+      <article class="card" style="--img:url(photos/soccer-mit.jpg);--pos:center 55%"><h3>MIT Sloan Soccer Club<small>Captain</small></h3></article>
+      <article class="card" style="--img:url(photos/run.jpg);--pos:center 25%"><h3>Running<small>Santiago Marathon, 42K, 2023</small></h3></article>
+      <article class="card" style="--img:url(photos/travel.jpg);--pos:center 60%"><h3>Travel<small>Angkor Wat, Cambodia</small></h3></article>
+      <article class="card" style="--img:url(photos/soccer-team.jpg);--pos:center 40%"><h3>Team sports<small>Liga San José</small></h3></article>
+      <article class="card flat" style="--flat:#2b3a2c"><h3>Mountain biking<small>[Add a photo]</small></h3></article>
+      <article class="card flat" style="--flat:#4a3a2c"><h3>Guitar<small>[Add a photo]</small></h3></article>
+    </div>
+    <button class="nextbtn" data-rail="rail2" aria-label="Next">›</button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="eyebrow" style="color:#8d9096">Contact</div>
+  <h2>Let's build something together.</h2>
+  <p>I'm open to new opportunities. Tell me about the role and I'll get back to you quickly.</p>
+  <div class="btns">
+    <a class="pill white" href="mailto:andresfv@mit.edu">andresfv@mit.edu</a>
+    <a class="pill line" href="https://www.linkedin.com/in/andr%C3%A9s-fermandois-vald%C3%A9s-b465401a8/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="pill line" href="cv.pdf" download>Download CV</a>
+  </div>
+</section>
+<footer><div class="w">Andrés Fermandois</div>© 2026 · Cambridge, MA</footer>
+
+<script>
+  document.querySelectorAll('.plus').forEach(b=>b.onclick=()=>b.closest('.card').classList.toggle('open'));
+  document.querySelectorAll('.nextbtn').forEach(b=>b.onclick=()=>{
+    const r=document.getElementById(b.dataset.rail);
+    const end=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;
+    r.scrollTo({left:end?0:r.scrollLeft+r.querySelector('.card').getBoundingClientRect().width+16,behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
